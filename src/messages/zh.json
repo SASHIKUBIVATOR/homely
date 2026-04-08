@@ -1,0 +1,16 @@
+{
+  "auth.signIn": "登录",
+  "auth.signUp": "注册",
+  "auth.phone": "手机",
+  "auth.code": "短信验证码",
+  "auth.sendCode": "发送验证码",
+  "auth.continue": "继续",
+  "home.searchPlaceholder": "搜索…",
+  "nav.listings": "列表",
+  "nav.map": "地图",
+  "settings.title": "设置",
+  "settings.language": "语言",
+  "settings.security": "安全",
+  "profile.edit": "编辑资料",
+  "form.save": "保存更改"
+}

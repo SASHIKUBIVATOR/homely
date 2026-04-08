@@ -1,0 +1,16 @@
+{
+  "auth.signIn": "Войти",
+  "auth.signUp": "Регистрация",
+  "auth.phone": "Телефон",
+  "auth.code": "Код из СМС",
+  "auth.sendCode": "Отправить код",
+  "auth.continue": "Продолжить",
+  "home.searchPlaceholder": "Поиск...",
+  "nav.listings": "Список",
+  "nav.map": "Карта",
+  "settings.title": "Настройки",
+  "settings.language": "Язык",
+  "settings.security": "Безопасность",
+  "profile.edit": "Редактировать профиль",
+  "form.save": "Сохранить изменения"
+}

@@ -1,0 +1,16 @@
+{
+  "auth.signIn": "Sign In",
+  "auth.signUp": "Sign Up",
+  "auth.phone": "Phone",
+  "auth.code": "SMS Code",
+  "auth.sendCode": "Send code",
+  "auth.continue": "Continue",
+  "home.searchPlaceholder": "Search...",
+  "nav.listings": "Listings",
+  "nav.map": "Map",
+  "settings.title": "Settings",
+  "settings.language": "Language",
+  "settings.security": "Security",
+  "profile.edit": "Edit profile",
+  "form.save": "Save changes"
+}

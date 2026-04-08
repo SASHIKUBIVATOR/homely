@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?  @unique
+  phone     String?  @unique
+  image     String?
+  locale    String   @default("ru")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts  Account[]
+  sessions  Session[]
+  favorites Favorite[]
+  messages  Message[] @relation("UserMessages")
+  listings  Listing[] @relation("UserListings")
+}
+
+model Listing {
+  id          String   @id @default(cuid())
+  title       String
+  address     String
+  lat         Float
+  lng         Float
+  price       Int
+  currency    String   @default("USD")
+  rooms       Int      @default(1)
+  petFriendly Boolean  @default(false)
+  checkIn     String?  // "14:00"
+  checkOut    String?  // "12:00"
+  description String
+  photos      String[]
+  host        User     @relation("UserListings", fields: [hostId], references: [id])
+  hostId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  favorites   Favorite[]
+}
+
+model Favorite {
+  user      User    @relation(fields: [userId], references: [id])
+  userId    String
+  listing   Listing @relation(fields: [listingId], references: [id])
+  listingId String
+  @@id([userId, listingId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  from      User     @relation("UserMessages", fields: [fromId], references: [id])
+  fromId    String
+  toId      String
+  listingId String?
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  used      Boolean  @default(false)
+
+  @@index([phone])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  user              User    @relation(fields: [userId], references: [id])
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  @@unique([identifier, token])
+}
+
+
